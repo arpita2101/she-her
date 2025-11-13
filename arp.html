@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>she/her 💌</title>
+  <link rel="stylesheet" href="arp.css">
+</head>
+
+<body>
+
+  <main id="page-content">
+
+    <div class="marquee1">
+      <span>Your beauty lives in your glowing eyes, your soft smile, and the way your presence feels like 
+        a dream I never want to leave.</span>
+    </div>
+    
+
+    <div class="container1">
+      <div class="container">
+        <img src="flower.png" class="flower" alt="flower">
+
+        <div class="photo photo1">
+          <img src="photo1.jpeg" alt="photo1" data-note="My favorite picture of you. Every time I see it, I fall in love all over again. ❤️">
+          <div class="caption">pretty girl ❤️</div>
+        </div>
+
+        <div class="photo photo2">
+          <img src="photo2.jpeg" alt="photo2" data-note="Look at that cute smile! You have a way of brightening up every single one of my days. 🌸">
+          <div class="caption">my cutie patootie 🌸</div>
+        </div>
+
+        <img src="teddy.png" class="teddy" alt="teddy">
+      </div>
+    </div>
+    <div class="marquee2">
+      <span>That dream feels like magic, where your eyes shine brighter than stars, and your lips hold the sweetest smile.</span>
+    </div>
+
+    <div class="container2">
+      <div class="gallery">
+        <div class="gallery-photo">
+          <img src="arp1.jpeg" alt="gallery1" data-note="They hold the deepest love, the sweetest magic, and a world I lose myself in. &#128065;">
+          <div class="caption">Your Eyes  &#128065;</div>
+        </div>
+        <div class="gallery-photo">
+          <img src="arp2.jpeg" alt="gallery2" data-note="It’s not just a sound, it’s a melody that wraps around my heart, a song I never want to stop listening to. Every word you speak feels like music made only for me, and my soul plays it on repeat forever.">
+          <div class="caption">Your voice 🎶:</div>
+        </div>
+        <div class="gallery-photo">
+          <img src="arp3.jpeg" alt="gallery3" data-note="This smile It’s more than just beauty—it’s the reason my heart feels light, the reason my world feels brighter. Your smile holds a magic that heals me in ways words can’t explain, and every time I see it, I find myself falling in love all over again. 💕">
+          <div class="caption">Smiles 💕</div>
+        </div>
+        <div class="gallery-photo">
+          <img src="arp4.jpeg" alt="gallery4" data-note="Your nature is different… so soft and warm that it just makes my whole day feel light. The way you care, the way you talk, the way you make people feel safe… it feels like magic. And every time I see that soft side of you, I like you even more.💫">
+          <div class="caption">Your nature 🫶</div>
+        </div>
+      </div>
+    </div>
+
+  </main> <div id="myModal" class="modal">
+    <span class="close-btn">&times;</span>
+    <div class="modal-content">
+      <img class="modal-img" id="modalImg">
+      <div id="modalNote" class="modal-note"></div>
+    </div>
+  </div>
+
+
+  <script>
+    
+    const modal = document.getElementById("myModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalNote = document.getElementById("modalNote");
+    const pageContent = document.getElementById("page-content");
+    const closeBtn = document.querySelector(".close-btn");
+    const clickableImages = document.querySelectorAll('.photo img, .gallery-photo img');
+
+    clickableImages.forEach(img => {
+      img.style.cursor = 'pointer'; 
+      img.onclick = function() {
+        modal.style.display = "flex";
+        modalImg.src = this.src;
+        modalNote.innerHTML = this.getAttribute('data-note');
+        pageContent.classList.add('blurred'); 
+      }
+    });
+
+    
+    function closeModal() {
+      modal.style.display = "none";
+      pageContent.classList.remove('blurred'); 
+    }
+
+    
+    closeBtn.onclick = closeModal;
+
+    
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+
+</html>
